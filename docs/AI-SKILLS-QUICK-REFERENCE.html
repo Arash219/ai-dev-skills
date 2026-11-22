@@ -1,0 +1,398 @@
+﻿<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8">
+<title>راهنمای سریع و کاربردی مهارت‌های هوش مصنوعی (AI Skills)</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 12mm 14mm 12mm 14mm;
+  }
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    direction: rtl;
+    text-align: right;
+    color: #1e293b;
+    background-color: #ffffff;
+    line-height: 1.55;
+    margin: 0;
+    padding: 0;
+    font-size: 9.5pt;
+  }
+  .header-box {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    color: #ffffff;
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  }
+  .header-box h1 {
+    margin: 0 0 5px 0;
+    font-size: 15pt;
+    font-weight: bold;
+    color: #ffffff;
+  }
+  .header-box p {
+    margin: 0;
+    font-size: 9pt;
+    opacity: 0.95;
+    color: #f1f5f9;
+  }
+  .section-title {
+    font-size: 11pt;
+    font-weight: bold;
+    color: #1e3a8a;
+    border-bottom: 2px solid #2563eb;
+    padding-bottom: 4px;
+    margin-top: 14px;
+    margin-bottom: 8px;
+    break-after: avoid;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 12px;
+    font-size: 8.3pt;
+    background-color: #ffffff;
+  }
+  thead {
+    display: table-header-group;
+  }
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  th {
+    background-color: #1e40af;
+    color: #ffffff;
+    font-weight: bold;
+    padding: 6px 8px;
+    border: 1px solid #1e3a8a;
+    text-align: right;
+  }
+  td {
+    padding: 5.5px 8px;
+    border: 1px solid #cbd5e1;
+    text-align: right;
+    vertical-align: middle;
+  }
+  tr:nth-child(even) td {
+    background-color: #f8fafc;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 7.8pt;
+    font-family: Consolas, monospace;
+    direction: ltr;
+    margin: 1px 0;
+  }
+  .badge-skill {
+    background-color: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+  }
+  .badge-dokkan {
+    background-color: #fef3c7;
+    color: #b45309;
+    border: 1px solid #fde68a;
+  }
+  .badge-always {
+    background-color: #dcfce7;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+  }
+  .badge-dev {
+    background-color: #f3e8ff;
+    color: #7e22ce;
+    border: 1px solid #e9d5ff;
+  }
+  .badge-gate {
+    background-color: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+  }
+  .inline-code {
+    font-family: Consolas, monospace;
+    font-size: 7.8pt;
+    background-color: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 3px;
+    padding: 0 4px;
+    direction: ltr;
+    display: inline-block;
+    color: #0f172a;
+  }
+  .prompt-code {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 3px 6px;
+    font-family: Tahoma, sans-serif;
+    color: #0f172a;
+    display: inline-block;
+    font-size: 8.1pt;
+    line-height: 1.5;
+  }
+  .diff-note {
+    background-color: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-right: 4px solid #2563eb;
+    border-radius: 6px;
+    padding: 8px 11px;
+    margin-bottom: 12px;
+    font-size: 8.3pt;
+    color: #1e293b;
+    break-inside: avoid;
+  }
+  .diff-note-title {
+    font-weight: bold;
+    color: #1e3a8a;
+    margin-bottom: 4px;
+  }
+  .rules-box {
+    background-color: #fefce8;
+    border: 1px solid #fde047;
+    border-right: 4px solid #ca8a04;
+    border-radius: 6px;
+    padding: 8px 11px;
+    margin-bottom: 10px;
+    font-size: 8.3pt;
+    color: #1e293b;
+    break-inside: avoid;
+  }
+  .rules-box-title {
+    font-weight: bold;
+    color: #854d0e;
+    margin-bottom: 4px;
+  }
+  .footer {
+    text-align: center;
+    font-size: 8pt;
+    color: #64748b;
+    margin-top: 12px;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 6px;
+  }
+</style>
+</head>
+<body>
+
+<div class="header-box">
+  <h1>راهنمای سریع و کاربردی مهارت‌های هوش مصنوعی (AI Skills)</h1>
+  <p>مرجع دسترسی سریع، زبان ساده برای کاربرد هر مهارت، تفکیک مهارت‌های مشابه، پرامپت‌های آماده کپی و همگام‌سازی گیت‌هاب (۱۲ مهارت مرکزی + ۳ مهارت دکان)</p>
+</div>
+
+<div class="section-title">۱. مهارت‌های مرکزی فعال - ۱۲ مهارت اصلی در <span class="inline-code">C:\Users\Arash\.claude\skills\</span></div>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 23%;">نام مهارت</th>
+      <th style="width: 45%;">به زبان ساده چه کار می‌کند؟</th>
+      <th style="width: 32%;">کی استفاده کنم؟</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="badge badge-skill">dev-skills-router</span></td>
+      <td><strong>راهنمای انتخاب مهارت (روتر مرکزی):</strong> تشخیص می‌دهد برای هر کار کدام مهارت‌ها و به چه ترتیبی باید اجرا شوند (شامل جدول تصمیم‌گیری ۷ سناریوی رایج).</td>
+      <td>شروع کارهای بزرگ چندمرحله‌ای، یا وقتی مطمئن نیستید کدام مهارت را صدا بزنید.</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-skill">agent-token-efficiency</span></td>
+      <td><strong>صرفه‌جویی در مصرف توکن و سرعت بالا:</strong> اول نقشه پروژه (<span class="inline-code">MAP.md</span>) را می‌خواند (و اگر نبود با اسکریپت پاورشل <span class="inline-code">generate-project-map.ps1</span> بدون مصرف توکن می‌سازد)، با <span class="inline-code">grep</span> خط دقیق کد را پیدا می‌کند و در فایل‌های بالای ۵۰۰ خط فقط همان ۶۰ تا ۱۵۰ خط را می‌خواند.</td>
+      <td>همیشه (به‌ویژه در پروژه‌های بزرگ یا فایل‌های سنگین بالای ۵۰۰ خط).</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-skill">project-workflow-conventions</span></td>
+      <td><strong>نظم پروژه، نقشه کد (<span class="inline-code">MAP.md</span>) و آپدیت نسخه:</strong> مدیریت فایل‌های <span class="inline-code">MAP.md</span> و <span class="inline-code">TASKS.md</span> (با تولید/به‌روزرسانی خودکار <span class="inline-code">MAP.md</span> با صفر توکن)، جلوگیری از دستکاری قالب/هسته وردپرس و افزایش خودکار شماره نسخه (Cache Busting) بعد از هر تغییر.</td>
+      <td>شروع یا تحویل هر تسک، ساخت نقشه پروژه (<span class="inline-code">MAP.md</span>) یا آپدیت نسخه پلاگین.</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-skill">wp-plugin-security</span></td>
+      <td><strong>امنیت روزمره موقع کدنویسی (فرم، AJAX، REST):</strong> پاک‌سازی ورودی‌ها (Sanitize)، ایمن‌سازی خروجی‌ها (Escape)، و بررسی هم‌زمان ۳ شرط: توکن <span class="inline-code">Nonce</span> + لاگین بودن + سطح دسترسی (<span class="inline-code">current_user_can</span>) و امنیت قیمت ووکامرس.</td>
+      <td>هر زمان دارید کد PHP یا JS برای فرم، AJAX، تنظیمات، متاباکس یا REST API می‌نویسید.</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-skill">security-release-audit</span></td>
+      <td><strong>بازرسی امنیتی نهایی پیش از انتشار (بدون تغییر کد):</strong> بررسی عمیق باگ‌های امنیتی (OWASP)، پرداخت و سفارشات ووکامرس و لو رفتن رمزها به صورت کاملاً <span class="inline-code">Read-Only</span> با وضعیت‌های دقیق (<span class="inline-code">PASS</span>/<span class="inline-code">FAIL</span>/<span class="inline-code">NOT TESTED</span>).</td>
+      <td>قبل از انتشار نسخه جدید یا تحویل نهایی پروژه (برای پیدا کردن باگ‌ها قبل از هکرها).</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-skill">wp-elementor-widgets</span></td>
+      <td><strong>ساخت استاندارد ویجت‌های المنتور:</strong> ساخت ویجت مستقل بدون وابستگی یا خراب کردن استایل قالب سایت، لود شرطی CSS/JS فقط در صفحه دارای ویجت و کارکرد درست در پیش‌نمایش زنده ادیتور.</td>
+      <td>موقع ساخت، ویرایش یا رفع باگ ویجت‌ها و کنترل‌های المنتور.</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-skill">tailwind-v4-plugin-build</span></td>
+      <td><strong>کامپایل ایزوله Tailwind CSS v4 در افزونه:</strong> بیلد استایل‌های Tailwind v4 بدون ریست کردن استایل قالب سایت (حذف Preflight) همراه با پیشوند اختصاصی <span class="inline-code">prefix(pf)</span> و <span class="inline-code">source(none)</span> برای جلوگیری از تداخل کلاس‌ها.</td>
+      <td>موقع راه‌اندازی یا کامپایل CSS با Tailwind v4 در پلاگین یا تنظیم <span class="inline-code">package.json</span>.</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-skill">frontend-assets-performance</span></td>
+      <td><strong>سرعت فرانت‌اند، انیمیشن نرم و درخواست‌های مدرن:</strong> انیمیشن‌های بدون لگ (<span class="inline-code">transform</span>/<span class="inline-code">opacity</span>)، استفاده از <span class="inline-code">IntersectionObserver</span> به جای اسکرول سنگین، <span class="inline-code">fetch</span> با قابلیت لغو (<span class="inline-code">AbortController</span>) و لود شرطی فایل‌ها.</td>
+      <td>موقع نوشتن CSS/JS فرانت‌اند، اسلایدر، مگامنو، پاپ‌آپ یا بهینه‌سازی سرعت صفحه.</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-skill">gsap-animation-development</span></td>
+      <td><strong>انیمیشن‌های حرفه‌ای با GSAP v3 و ScrollTrigger:</strong> ساخت تایم‌لاین‌های پیشرفته، انیمیشن‌های اسکرول‌محور (<span class="inline-code">pin</span>، <span class="inline-code">scrub</span>، <span class="inline-code">batch</span>، اسکرول افقی)، پاک‌سازی خودکار حافظه در ادیتور المنتور (<span class="inline-code">gsap.context</span> / <span class="inline-code">matchMedia</span>)، عدم تداخل با Tailwind v4، سازگاری کامل با RTL/فارسی و لود شرطی.</td>
+      <td>موقع ساخت انیمیشن‌های پیشرفته اسکرول، تایم‌لاین‌های چندمرحله‌ای، اسکرول افقی، پارالاکس یا تعامل ماوس (<span class="inline-code">quickTo</span>) با GSAP.</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-skill">rtl-persian-accessibility</span></td>
+      <td><strong>راست‌چین (RTL) استاندارد، فونت فارسی و دسترس‌پذیری:</strong> استفاده از CSS منطقی (<span class="inline-code">margin-inline</span>)، فونت وزیرمتن و اعداد فارسی، برش سالم متن فارسی (<span class="inline-code">mb_substr</span>)، اصلاح جهت اسلایدر در RTL و کیبورد/Screen Reader.</td>
+      <td>موقع طراحی رابط کاربری فارسی، اسلایدر راست‌چین، منو یا اصلاح به هم ریختگی RTL.</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-skill">wp-code-quality-testing</span></td>
+      <td><strong>کنترل کیفیت کد، لینت و تست خودکار:</strong> بررسی خطای سینتکس (<span class="inline-code">php -l</span>)، استاندارد وردپرس (<span class="inline-code">PHPCS</span>)، تحلیل استاتیک (<span class="inline-code">PHPStan</span>)، سازگاری ووکامرس <span class="inline-code">HPOS</span> و تست‌های <span class="inline-code">PHPUnit</span>/<span class="inline-code">Playwright</span> همراه با گزارش واقعی خروجی ابزارها.</td>
+      <td>بعد از اتمام کدنویسی هر تسک برای مطمئن شدن از نبود باگ و خطا قبل از تحویل.</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-skill">load-performance-testing</span></td>
+      <td><strong>تست بار و فشار سرور با k6 (ظرفیت‌سنجی):</strong> اجرای ۶ نوع تست فشار و استرس روی سایت/API با <span class="inline-code">k6</span>، مانیتورینگ مصرف سرور، توقف اضطراری خودکار و پاک‌سازی امن داده‌های تست (سازگار با ووکامرس <span class="inline-code">HPOS</span>).</td>
+      <td>قبل از لانچ سایت پرترافیک یا بعد از تغییرات سنگین دیتابیس و کش.</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="section-title">۲. مهارت‌های محلی دکان - مسیر: <span class="inline-code">C:\laragon\www\dokkan\.agents\skills\</span></div>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 23%;">نام مهارت محلی</th>
+      <th style="width: 45%;">وظیفه و دامنه کاربرد (به زبان ساده)</th>
+      <th style="width: 32%;">کی استفاده کنم؟</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="badge badge-dokkan">dokkan-architecture</span></td>
+      <td><strong>نقشه معماری افزونه دکان:</strong> ساختار کلاس‌ها، هوک‌ها، جریان داده و ارتباط فایل‌های داخلی افزونه دکان را توضیح می‌دهد.</td>
+      <td>موقع اضافه کردن کلاس و هوک جدید یا بررسی ساختار داخلی افزونه دکان.</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-dokkan">dokkan-database</span></td>
+      <td><strong>ساختار دیتابیس دکان:</strong> شمای داده، پست‌تایپ‌های هنرمند، کلیدهای متادیتا و نحوه ذخیره‌سازی اطلاعات دکان را مشخص می‌کند.</td>
+      <td>موقع نوشتن کوئری روی متادیتاها یا بررسی نحوه ذخیره داده‌ها در دکان.</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-dokkan">dokkan-map</span></td>
+      <td><strong>مسیریاب سریع سورس دکان:</strong> ارتباط تسک‌ها با فایل‌ها، پترن‌های <span class="inline-code">grep</span> و پوشه‌هایی که نباید اسکن شوند را معرفی می‌کند.</td>
+      <td>قبل از باز کردن هر فایل در پروژه دکان برای پیدا کردن دقیق محل کد.</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="section-title">۳. دسته‌بندی ساده: کی سراغ کدام گروه برویم؟</div>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 24%;">دسته‌بندی</th>
+      <th style="width: 41%;">مهارت‌های عضو</th>
+      <th style="width: 35%;">توضیح ساده زمان استفاده</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>۱. عمومی و همیشگی</strong></td>
+      <td><span class="badge badge-always">agent-token-efficiency</span> <span class="badge badge-always">project-workflow-conventions</span> <span class="badge badge-always">dev-skills-router</span></td>
+      <td>پایه همه کارها؛ برای نقشه پروژه، کم کردن مصرف توکن و آپدیت خودکار شماره نسخه پلاگین.</td>
+    </tr>
+    <tr>
+      <td><strong>۲. حین کدنویسی روزمره</strong><br><small style="color: #64748b;">(فقط در موضوع مرتبط)</small></td>
+      <td><span class="badge badge-dev">wp-plugin-security</span> <span class="badge badge-dev">wp-elementor-widgets</span> <span class="badge badge-dev">tailwind-v4-plugin-build</span> <span class="badge badge-dev">frontend-assets-performance</span> <span class="badge badge-dev">gsap-animation-development</span> <span class="badge badge-dev">rtl-persian-accessibility</span></td>
+      <td>فقط وقتی دارید در همان حوزه کد می‌زنید فعال می‌شوند (امنیت فرم/AJAX، ویجت المنتور، Tailwind v4، سرعت فرانت، انیمیشن GSAP یا RTL).</td>
+    </tr>
+    <tr>
+      <td><strong>۳. تست و بازرسی قبل از تحویل/انتشار</strong></td>
+      <td><span class="badge badge-gate">wp-code-quality-testing</span> <span class="badge badge-gate">security-release-audit</span> <span class="badge badge-gate">load-performance-testing</span></td>
+      <td>لینت و تست کیفیت بعد از هر کدنویسی؛ ممیزی عمیق امنیتی و تست فشار k6 مخصوص زمان انتشار نهایی.</td>
+    </tr>
+    <tr>
+      <td><strong>۴. اختصاصی پروژه دکان</strong></td>
+      <td><span class="badge badge-dokkan">dokkan-architecture</span> <span class="badge badge-dokkan">dokkan-database</span> <span class="badge badge-dokkan">dokkan-map</span></td>
+      <td>فقط برای پروژه <span class="inline-code">dokkan-addons</span> کاربرد دارند و در پروژه‌های دیگر نباید استفاده شوند.</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="diff-note">
+  <div class="diff-note-title">نکته برای اشتباه نگرفتن مهارت‌های شبیه به هم:</div>
+  • <span class="inline-code">wp-plugin-security</span> (<strong>موقع نوشتن کد جدید</strong> برای فرم، AJAX و REST) &ne; <span class="inline-code">security-release-audit</span> (<strong>بازرسی کلی قبل از انتشار</strong> بدون دست زدن به کد).<br>
+  • <span class="inline-code">frontend-assets-performance</span> (<strong>سبک کردن CSS/JS مرورگر</strong>، <span class="inline-code">IntersectionObserver</span> و انیمیشن‌های ساده CSS) &ne; <span class="inline-code">gsap-animation-development</span> (<strong>انیمیشن‌های حرفه‌ای GSAP v3</strong>، تایم‌لاین، <span class="inline-code">ScrollTrigger</span>، پین و اسکرول افقی).<br>
+  • <span class="inline-code">frontend-assets-performance</span> (<strong>سبک کردن CSS/JS مرورگر</strong> و انیمیشن‌ها) &ne; <span class="inline-code">load-performance-testing</span> (<strong>تست فشار ترافیک سرور با k6</strong>).
+</div>
+
+<div class="section-title">۴. تقلب‌نامه پرامپت‌های آماده (چطور به هوش مصنوعی دستور بدهیم؟)</div>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 28%;">کاری که می‌خواهید انجام شود</th>
+      <th style="width: 72%;">پرامپت آماده (کپی کنید و جای بخش‌های [داخل کروشه] را پر کنید)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>شروع کار یا ساخت نقشه پروژه</strong><br><small style="color: #64748b;">(بدون مصرف توکن)</small></td>
+      <td><span class="prompt-code">«اول طبق project-workflow-conventions و agent-token-efficiency اگر MAP.md نیست (یا قدیمیه) با اسکریپت generate-project-map.ps1 بسازش/آپدیتش کن و بعد فقط بخش مربوط به [موضوع] رو بخون.»</span></td>
+    </tr>
+    <tr>
+      <td><strong>ساخت یا ویرایش ویجت المنتور</strong><br><small style="color: #64748b;">(فارسی و بهینه)</small></td>
+      <td><span class="prompt-code">«ویجت [نام ویجت] رو طبق wp-elementor-widgets، rtl-persian-accessibility و frontend-assets-performance پیاده‌سازی کن.»</span></td>
+    </tr>
+    <tr>
+      <td><strong>ساخت انیمیشن حرفه‌ای با GSAP</strong><br><small style="color: #64748b;">(اسکرول، پین، RTL و Tailwind v4)</small></td>
+      <td><span class="prompt-code">«انیمیشن بخش [نام بخش/ویجت] رو طبق gsap-animation-development با GSAP v3 و ScrollTrigger (همراه با gsap.context، سازگار با RTL و بدون تداخل با Tailwind v4) پیاده‌سازی کن.»</span></td>
+    </tr>
+    <tr>
+      <td><strong>نوشتن فرم، AJAX یا REST API امن</strong></td>
+      <td><span class="prompt-code">«این درخواست AJAX / فرم رو طبق wp-plugin-security با بررسی کامل Nonce، لاگین و سطح دسترسی کدنویسی کن.»</span></td>
+    </tr>
+    <tr>
+      <td><strong>تنظیم و کامپایل Tailwind v4 در پلاگین</strong></td>
+      <td><span class="prompt-code">«استایل‌های این بخش رو طبق tailwind-v4-plugin-build بدون Preflight و با prefix(pf) کامپایل کن.»</span></td>
+    </tr>
+    <tr>
+      <td><strong>تست و بررسی کیفیت کد بعد از اتمام کار</strong></td>
+      <td><span class="prompt-code">«تغییراتی که دادی رو طبق wp-code-quality-testing لینت و بررسی کن و شماره نسخه پلاگین رو هم یک واحد ببر بالا.»</span></td>
+    </tr>
+    <tr>
+      <td><strong>ممیزی امنیتی کامل</strong><br><small style="color: #64748b;">(بدون دست زدن به کد)</small></td>
+      <td><span class="prompt-code">«پروژه رو طبق security-release-audit به صورت Read-Only ممیزی امنیتی کن و فقط گزارش مشکلات رو بده.»</span></td>
+    </tr>
+    <tr>
+      <td><strong>وقتی کار ترکیبی است</strong><br><small style="color: #64748b;">(نمی‌دانید کدام اسکیل لازم است)</small></td>
+      <td><span class="prompt-code">«این تسک رو با کمک dev-skills-router بررسی کن و طبق مهارت‌های مرتبط مرحله‌به‌مرحله جلو ببر.»</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="rules-box">
+  <div class="rules-box-title">قواعد طلایی استفاده از مهارت‌ها:</div>
+  • مهارت‌ها صرفاً دانش و چک‌لیست هستند، نه مجوز تغییر خودکار؛ ویرایش فایل فقط در محدوده صریح درخواست شما انجام می‌شود.<br>
+  • تمام ممیزی‌ها در مرحله نخست کاملاً <strong>Read-Only</strong> هستند؛ گزارش ارائه می‌شود و تنها پس از تایید شما اصلاح انجام می‌گیرد.<br>
+  • پس از هر تغییر در کدهای افزونه یا فایل‌های استایل/اسکریپت، پچ‌نامبر نسخه (مثل <span class="inline-code">0.2.11</span> &larr; <span class="inline-code">0.2.12</span>) باید یک شماره افزایش یابد (Cache Busting).
+</div>
+
+<div class="diff-note" style="margin-bottom: 10px;">
+  <div class="diff-note-title">۵. دسترسی و همگام‌سازی در دستگاه‌های دیگر (GitHub Checkpoint):</div>
+  • مخزن خصوصی گیت‌هاب: <span class="inline-code">https://github.com/Arash219/ai-dev-skills</span><br>
+  • نصب در ویندوز جدید: <span class="inline-code">git clone https://github.com/Arash219/ai-dev-skills.git "$HOME\.claude\skills"</span> و سپس اجرای <span class="inline-code">setup-device.ps1</span><br>
+  • دریافت آپدیت‌ها در هر دیوایس: <span class="inline-code">git -C "$HOME\.claude\skills" pull --ff-only</span>
+</div>
+
+<div class="footer">
+  AI Skills Reference Guide • مسیر مرجع متنی در سیستم: <span class="inline-code">C:\laragon\www\AI-SKILLS-README.md</span> • مخزن گیت‌هاب: <span class="inline-code">Arash219/ai-dev-skills</span> • نسخه ۲.۴
+</div>
+
+</body>
+</html>

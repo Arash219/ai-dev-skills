@@ -1,0 +1,4 @@
+.backup_phase3/
+*.bak
+.DS_Store
+Thumbs.db
